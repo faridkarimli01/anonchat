@@ -1,33 +1,33 @@
-# Fənər — anonim fikirlər səması
+# Fanar — a sky of anonymous thoughts
 
-İnsanlar gecə səmasına anonim "fənər" (maks. 240 simvol) buraxır. Dünyanın hər yerindən kimsə onu tutub cavab verəndə 1-ə-1 gizli söhbət açılır. 24 saatdan sonra fənər də, söhbət də sönür.
+People release anonymous "lanterns" (max. 240 characters) into the night sky. When someone anywhere in the world catches one and replies, a private one-to-one chat opens. After 24 hours, both the lantern and the chat fade away.
 
-## Fayllar
-- `index.html` — bütün sayt (tək fayl). Supabase açarı olmasa DEMO rejimdə işləyir.
-- `schema.sql` — Supabase cədvəlləri, RLS qaydaları, spam/link qoruması, RPC-lər.
+## Files
+- `index.html` — the whole site (single file). Runs in DEMO mode if no Supabase key is set.
+- `schema.sql` — Supabase tables, RLS policies, spam/link protection, RPCs.
 
-## Canlıya çıxarmaq (≈15 dəq)
+## Going live (≈15 min)
 1. supabase.com → New project.
-2. **SQL Editor** → `schema.sql`-i yapışdır → Run.
-3. **Authentication → Sign In / Providers → Anonymous sign-ins** → aktiv et.
-4. **Authentication → Attack Protection** → CAPTCHA (Cloudflare Turnstile) aktiv etmək tövsiyə olunur — botlar anonim hesab aça bilməsin.
-5. **Project Settings → API** → `Project URL` və `anon public` açarını kopyala.
-6. `index.html`-də `CONFIG = { url: "...", anonKey: "..." }` sətrini doldur.
-7. Faylı Vercel / Netlify / Cloudflare Pages-ə at (sadəcə sürüklə-burax). Domen qoş.
+2. **SQL Editor** → paste `schema.sql` → Run.
+3. **Authentication → Sign In / Providers → Anonymous sign-ins** → enable.
+4. **Authentication → Attack Protection** → enabling CAPTCHA (Cloudflare Turnstile) is recommended, so bots can't create anonymous accounts.
+5. **Project Settings → API** → copy the `Project URL` and the `anon public` key.
+6. In `index.html`, fill in the line `CONFIG = { url: "...", anonKey: "..." }`.
+7. Deploy the file to GitHub Pages / Vercel / Netlify / Cloudflare Pages (just drag and drop). Connect a domain.
 
-## Necə işləyir
-| Hissə | Haradan |
+## How it works
+| Part | Source |
 |---|---|
-| Anonim kimlik | Supabase anonymous auth (brauzerdə gizli təsadüfi ID) |
-| Şəhər | Brauzerin saat qurşağından (`Asia/Baku` → Baku). GPS yoxdur |
-| Canlı səma və mesajlar | Supabase Realtime |
-| Müəllif gizliliyi | Müəllif ayrıca `lantern_owners` cədvəlində, yalnız özü görür |
-| Spam | 10 dəq-də 3 fənər, dəq-də 20 mesaj; link/telefon/@ bloklanır (serverdə də) |
-| Moderasiya | 3 fərqli şikayət → fənər avtomatik gizlənir; söhbəti hər tərəf söndürə bilər |
+| Anonymous identity | Supabase anonymous auth (hidden random ID in the browser) |
+| City | From the browser's time zone (`Asia/Baku` → Baku). No GPS |
+| Live sky and messages | Supabase Realtime |
+| Author privacy | The author is stored in a separate `lantern_owners` table, visible only to them |
+| Spam | 3 lanterns per 10 min, 20 messages per min; links/phone numbers/@ handles blocked (on the server too) |
+| Moderation | 3 different reports → lantern hidden automatically; either side can end a chat |
 
-## Növbəti addımlar (artım üçün)
-- **Avtomatik tərcümə**: fənəri öz dilində oxumaq — Fənəri ən fərqli edəcək xüsusiyyət.
-- **AI moderasiya**: Supabase Edge Function ilə hər fənəri buraxmadan əvvəl yoxlamaq (təhqir, CSAM, nifrət).
-- **"Gecə xəritəsi"**: hazırda gecə olan şəhərləri dünya xəritəsində işıqlandırmaq.
-- Paylaşıla bilən fənər kartı (TikTok/Instagram story üçün şəkil) — virallıq üçün.
-- Hüquqi: Məxfilik siyasəti, istifadə şərtləri, şikayətlər üçün e-poçt (AB/DSA tələbləri).
+## Next steps (for growth)
+- **Auto-translation**: read each lantern in your own language — the feature that would set Fanar apart most.
+- **AI moderation**: check every lantern with a Supabase Edge Function before it's released (abuse, CSAM, hate).
+- **"Night map"**: light up the cities where it's currently night on a world map.
+- Shareable lantern card (image for TikTok/Instagram stories) — for virality.
+- Legal: privacy policy, terms of use, a contact email for reports (EU/DSA requirements).

@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="az">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fənər — anonim fikirlər səması</title>
-<meta name="claude:search" content="Fənər is an anonymous global chat site styled like a sun-soaked open-world game poster: a hot pink and tangerine sunset over the ocean, palm silhouettes and glowing lanterns rising into the sky. People release a short thought as a lantern, strangers anywhere catch it and open a private one-to-one chat shown on a phone-style panel, and everything fades after 24 hours. Bilingual Azerbaijani and English.">
+<title>Fanar — a sky of anonymous thoughts</title>
+<meta name="claude:search" content="Fanar is an anonymous global chat site styled like a sun-soaked open-world game poster: a hot pink and tangerine sunset over the ocean, palm silhouettes and glowing lanterns rising into the sky. People release a short thought as a lantern, strangers anywhere catch it and open a private one-to-one chat shown on a phone-style panel, and everything fades after 24 hours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* Plan: poster çağırışı. Rəng: qürub çəhrayısı #ff3d7f, narıncı #ff8a3d, qızılı #ffd23f, laquna #19c3c9, gecə bənövşəyi #2a0d3a, mürəkkəb #12061b. Şrift: Anton (poster başlıqları, sola əyik) + Archivo (mətn). */
+/* Plan: poster look. Colors: sunset pink #ff3d7f, tangerine #ff8a3d, gold #ffd23f, lagoon #19c3c9, night purple #2a0d3a, ink #12061b. Fonts: Anton (poster headings, slanted) + Archivo (body text). */
 :root{color-scheme:dark;--pink:#ff3d7f;--tang:#ff8a3d;--gold:#ffd23f;--teal:#19c3c9;--night:#2a0d3a;--ink:#12061b;--paper:#fff4e6;--bg:var(--night);--card:#fff4e6;--line:#12061b;--mute:#6a4a66}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -36,9 +36,8 @@ header .btn{min-height:44px;padding:8px 16px;font-size:15px}
 #chatsBtn b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--pink);color:#fff;font-size:13px;margin-left:8px;border:2px solid var(--ink)}
 </style>
 <header><div class="wrap">
-  <div class="logo">Fənər</div>
-  <button class="btn ghost" id="langBtn" aria-label="Dil">EN</button>
-  <button class="btn" id="chatsBtn"><span data-t="chats">Söhbətlərim</span><b id="chatCount">0</b></button>
+  <div class="logo">Fanar</div>
+  <button class="btn" id="chatsBtn"><span data-t="chats">My chats</span><b id="chatCount">0</b></button>
 </div></header>
 
 <style>
@@ -74,7 +73,7 @@ header .btn{min-height:44px;padding:8px 16px;font-size:15px}
 #demoNote:empty{display:none}
 @media(max-width:700px){.sun{left:70%;top:62%}.p2{display:none}.tag{font-size:15px}}
 </style>
-<section id="sky" aria-label="Fənərlər səması">
+<section id="sky" aria-label="Sky of lanterns">
   <div class="sun"></div>
   <svg class="shore" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 60 C200 40 380 58 560 48 S900 30 1200 46 V80 H0Z" fill="#3a1048"/>
@@ -86,11 +85,11 @@ header .btn{min-height:44px;padding:8px 16px;font-size:15px}
   <svg class="palms p3"><use href="#palm"/></svg>
   <div id="lanterns"></div>
   <div class="hero"><div class="wrap">
-    <h1 data-t="h1html">Fikrini səmaya at.</h1>
+    <h1 data-t="h1html">Throw it to the sky.</h1>
     <div class="tag" data-t="lead"></div>
     <div class="row">
-      <button class="btn" id="releaseBtn" data-t="release">Fənər burax</button>
-      <button class="btn" id="catchBtn" data-t="catch">Təsadüfi fənər tut</button>
+      <button class="btn" id="releaseBtn" data-t="release">Release a lantern</button>
+      <button class="btn" id="catchBtn" data-t="catch">Catch a random one</button>
     </div>
     <div><span id="demoNote"></span></div>
   </div></div>
@@ -104,9 +103,9 @@ header .btn{min-height:44px;padding:8px 16px;font-size:15px}
 .stats span{font-weight:800;font-size:15px}
 </style>
 <section class="stats"><div class="wrap">
-  <div><b id="stLan">0</b><span data-t="stLan">fənər indi səmada</span></div>
-  <div><b id="stCity">0</b><span data-t="stCity">şəhərdən</span></div>
-  <div><b id="stH">24 saat</b><span data-t="stLife">sonra hər şey sönür</span></div>
+  <div><b id="stLan">0</b><span data-t="stLan">lanterns in the sky now</span></div>
+  <div><b id="stCity">0</b><span data-t="stCity">cities</span></div>
+  <div><b id="stH">24h</b><span data-t="stLife">until everything fades</span></div>
 </div></section>
 
 <style>
@@ -119,7 +118,7 @@ header .btn{min-height:44px;padding:8px 16px;font-size:15px}
 </style>
 <section class="q"><div class="wrap">
   <div><small data-t="qLabel"></small><h2 id="qText"></h2></div>
-  <button class="btn" id="qBtn" data-t="qBtn">Cavabımı fənərə yaz</button>
+  <button class="btn" id="qBtn" data-t="qBtn">Write my answer</button>
 </div></section>
 
 <style>
@@ -188,7 +187,7 @@ textarea{width:100%;min-height:130px;font:16px/1.5 Archivo,sans-serif;padding:14
 <div class="dlg" id="relDlg" role="dialog" aria-modal="true"><div class="box">
   <h2 data-t="relH"></h2>
   <p id="relHint"></p>
-  <textarea id="relText" maxlength="240" aria-label="Mətn"></textarea>
+  <textarea id="relText" maxlength="240" aria-label="Text"></textarea>
   <div class="colors" id="colors"></div>
   <div class="err" id="relErr"></div>
   <div class="acts"><span class="cnt" id="relCnt">0/240</span><button class="btn ghost" data-close data-t="cancel"></button><button class="btn" id="relGo" data-t="send"></button></div>
@@ -202,7 +201,7 @@ textarea{width:100%;min-height:130px;font:16px/1.5 Archivo,sans-serif;padding:14
 </div></div>
 
 <style>
-/* Söhbət paneli — telefon kimi */
+/* Chat panel — styled like a phone */
 #drawer{position:fixed;z-index:15;top:12px;right:12px;bottom:12px;width:min(400px,calc(100% - 24px));background:#1b0a26;border:4px solid var(--ink);border-radius:34px;box-shadow:0 0 0 3px var(--pink),12px 12px 0 var(--ink);transform:translateX(calc(100% + 40px));transition:transform .35s cubic-bezier(.2,1.2,.4,1);display:flex;flex-direction:column;overflow:hidden;color:var(--paper)}
 #drawer.on{transform:none}
 #drawer::before{content:"";display:block;width:90px;height:22px;margin:10px auto 0;border-radius:12px;background:#000;flex:none}
@@ -228,13 +227,13 @@ textarea{width:100%;min-height:130px;font:16px/1.5 Archivo,sans-serif;padding:14
 .ca{display:flex;gap:10px;padding:0 14px 10px}
 .ca .link{color:#d9bfd6}
 </style>
-<aside id="drawer" aria-label="Söhbətlər">
-  <div class="dh"><button class="x" id="back" aria-label="Geri" hidden>‹</button><h3 id="dTitle" data-t="chats"></h3><button class="x" id="dClose" aria-label="Bağla">×</button></div>
+<aside id="drawer" aria-label="Chats">
+  <div class="dh"><button class="x" id="back" aria-label="Back" hidden>‹</button><h3 id="dTitle" data-t="chats"></h3><button class="x" id="dClose" aria-label="Close">×</button></div>
   <div id="list"></div>
   <div id="chat">
     <div id="chatTop"></div>
     <div id="msgs" aria-live="polite"></div>
-    <form id="form"><input id="msgIn" maxlength="500" autocomplete="off" aria-label="Mesaj"><button class="btn" data-t="sendMsg"></button></form>
+    <form id="form"><input id="msgIn" maxlength="500" autocomplete="off" aria-label="Message"><button class="btn" data-t="sendMsg"></button></form>
     <div class="ca"><button class="link" id="endBtn" data-t="end"></button><button class="link" id="repChat" data-t="report"></button></div>
   </div>
 </aside>
@@ -242,26 +241,20 @@ textarea{width:100%;min-height:130px;font:16px/1.5 Archivo,sans-serif;padding:14
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
-/* ====== KONFİQURASİYA ======
-   Supabase layihənizin URL və anon açarını bura yazın.
-   Boş qalsa sayt DEMO rejimdə işləyir (nümunə fənərlər, məlumat yalnız brauzerdə). */
+/* ====== CONFIGURATION ======
+   Put your Supabase project URL and anon key here.
+   If left empty, the site runs in DEMO mode (sample lanterns, data stays in the browser only). */
 const CONFIG = { url: "", anonKey: "" };
 
 const COLORS = ["#ffb48a","#ff6f91","#7fe0c3","#b9a4ff"];
 const T = {
- az:{chats:"Söhbətlərim",h1html:'Fikrini səmaya at.',lead:"Ad yox, profil yox, izləyici yox. Fikrini fənərə yaz, səmaya burax. Kimsə onu tutsa, sizin üçün 24 saatlıq gizli söhbət açılır — sonra hər şey sönür.",release:"Fənər burax",catch:"Təsadüfi fənər tut",stLan:"fənər indi səmada",stCity:"şəhərdən",stLife:"sonra hər şey sönür",qLabel:"Bu gecənin sualı — hamı eyni suala cavab verir",qBtn:"Cavabımı fənərə yaz",howH:"Sosial şəbəkə deyil. Qürub səmasıdır.",safeH:"Anonim, amma qanunsuz yox.",foot:"Fənər · 18+ · Heç nə əbədi deyil",ageH:"Səmaya çıxmazdan əvvəl",ageP:"Fənər yalnız 18 yaşdan yuxarı insanlar üçündür. Burada heç kim adını, nömrəsini, ünvanını paylaşmır. Təhqir, təqib, spam və qanunsuz məzmun dərhal söndürülür.",ageOk:"18 yaşım var, qaydalarla razıyam",relH:"Fənərinə nə yazırsan?",relP:'Bir fikir, sual, etiraf, ya da sadəcə "salam". Maksimum 240 simvol. Link və əlaqə məlumatı olmaz.',cancel:"Ləğv et",send:"Burax",report:"Şikayət et",letGo:"Burax getsin",reply:"Cavab ver",sendMsg:"Göndər",end:"Söhbəti söndür",
-  demo:"Demo rejimi: səmadakı fənərlər nümunədir, yazdıqların yalnız bu brauzerdə qalır.",someone:"Kimsə",at:"saat",yours:"Bu sənin fənərindir",noChats:"Hələ söhbət yoxdur. Bir fənər tut və cavab ver — ya da öz fənərini burax və gözlə.",you:"sən",left:"saat sonra sönür",ended:"Bu söhbət söndürüldü.",reported:"Şikayət qeydə alındı. Təşəkkürlər.",tooShort:"Ən azı 3 simvol yaz.",noLinks:"Link, e-poçt və telefon nömrəsi olmaz — burada hamı anonimdir.",rate:"Bir az gözlə — çox tez-tez fənər buraxırsan.",demoChat:"Demo rejimi: real serverə qoşulanda qarşı tərəfin cavabları burada canlı görünəcək.",opened:"Söhbət açıldı. Hörmətli ol, şəxsi məlumat paylaşma.",newReply:"Kimsə fənərinə cavab verdi",empty:"Səma indi boşdur. İlk fənəri sən burax.",mineHint:"Sənin fənərin",fail:"Alınmadı, bir daha yoxla.",
-  steps:[["Yaz","Bir cümlə. Ad yox, şəkil yox, keçmiş yox. Sadəcə indi nə düşünürsən."],["Burax","Fənərin şəhərinin adı və yerli saatınla birgə səmaya qalxır."],["Tutulsun","Dünyanın hər yerindən kimsə onu açıb cavab verə bilər — 1-ə-1, gizli."],["Sönsün","24 saatdan sonra fənər də, söhbət də yox olur. İz qalmır."]],
-  rules:["Yalnız 18+. Uşaqlarla bağlı istənilən zərərli məzmun dərhal silinir və bildirilir.","Ad, telefon, ünvan, sosial şəbəkə və link paylaşmaq qadağandır — həm səni, həm qarşı tərəfi qoruyur.","Hər fənər və söhbətin altında Şikayət düyməsi var. 3 şikayət alan fənər avtomatik sönür.","Spam qarşısı: 10 dəqiqədə ən çox 3 fənər, dəqiqədə 20 mesaj.","Qeydiyyat yoxdur: brauzerin sənə gizli, təsadüfi bir kimlik verir. Onu sil — yeni insan olarsan."],
-  qs:["Heç kimə deməyə cəsarət etmədiyin bir şey nədir?","Bu gün səni nə güldürdü?","10 il əvvəlki özünə bir cümlə deyə bilsəydin?","Hansı kiçik şey səni xoşbəxt edir?","Bu gecə niyə oyaqsan?","Ən son nə vaxt kiminsə yaxşılığı səni təəccübləndirdi?","Hansı səsi heç vaxt unutmaq istəmirsən?"]},
- en:{chats:"My chats",h1html:'Throw it to the sky.',lead:"No names, no profiles, no followers. Write your thought on a lantern and let it go. If someone catches it, a private 24-hour chat opens for the two of you — then everything burns out.",release:"Release a lantern",catch:"Catch a random one",stLan:"lanterns in the sky now",stCity:"cities",stLife:"until everything fades",qLabel:"Tonight's question — everyone answers the same one",qBtn:"Write my answer",howH:"Not a social network. A sunset sky.",safeH:"Anonymous, not lawless.",foot:"Fənər · 18+ · Nothing lasts forever",ageH:"Before you go up",ageP:"Fənər is for people over 18 only. Nobody shares their name, number or address here. Abuse, harassment, spam and illegal content are put out immediately.",ageOk:"I'm 18+ and accept the rules",relH:"What goes on your lantern?",relP:'A thought, a question, a confession, or just "hi". Up to 240 characters. No links or contact details.',cancel:"Cancel",send:"Release",report:"Report",letGo:"Let it float",reply:"Reply",sendMsg:"Send",end:"End chat",
+ en:{chats:"My chats",h1html:'Throw it to the sky.',lead:"No names, no profiles, no followers. Write your thought on a lantern and let it go. If someone catches it, a private 24-hour chat opens for the two of you — then everything burns out.",release:"Release a lantern",catch:"Catch a random one",stLan:"lanterns in the sky now",stCity:"cities",stLife:"until everything fades",qLabel:"Tonight's question — everyone answers the same one",qBtn:"Write my answer",howH:"Not a social network. A sunset sky.",safeH:"Anonymous, not lawless.",foot:"Fanar · 18+ · Nothing lasts forever",ageH:"Before you go up",ageP:"Fanar is for people over 18 only. Nobody shares their name, number or address here. Abuse, harassment, spam and illegal content are put out immediately.",ageOk:"I'm 18+ and accept the rules",relH:"What goes on your lantern?",relP:'A thought, a question, a confession, or just "hi". Up to 240 characters. No links or contact details.',cancel:"Cancel",send:"Release",report:"Report",letGo:"Let it float",reply:"Reply",sendMsg:"Send",end:"End chat",
   demo:"Demo mode: lanterns in the sky are samples, and what you write stays in this browser only.",someone:"Someone in",at:"at",yours:"This is your lantern",noChats:"No chats yet. Catch a lantern and reply — or release your own and wait.",you:"you",left:"hours until it fades",ended:"This chat has been put out.",reported:"Report received. Thank you.",tooShort:"Write at least 3 characters.",noLinks:"No links, emails or phone numbers — everyone here is anonymous.",rate:"Slow down a little — you're releasing lanterns too often.",demoChat:"Demo mode: once connected to a real server, the other person's replies appear here live.",opened:"Chat opened. Be kind and don't share personal details.",newReply:"Someone replied to your lantern",empty:"The sky is empty right now. Be the first to release a lantern.",mineHint:"Your lantern",fail:"Didn't work, try again.",
   steps:[["Write","One sentence. No name, no photo, no history. Just what's on your mind now."],["Release","Your lantern rises with your city's name and local time."],["Get caught","Anyone, anywhere can open it and reply — one to one, privately."],["Fade","After 24 hours the lantern and the chat disappear. No trace."]],
   rules:["18+ only. Any content that harms children is removed and reported immediately.","Sharing names, phone numbers, addresses, social handles or links is not allowed — it protects you and the other person.","Every lantern and chat has a Report button. A lantern with 3 reports goes out automatically.","Anti-spam: at most 3 lanterns per 10 minutes and 20 messages per minute.","No sign-up: your browser gets a hidden random identity. Clear it and you're someone new."],
   qs:["What's something you've never dared tell anyone?","What made you laugh today?","If you could say one sentence to yourself 10 years ago?","What small thing makes you happy?","Why are you awake tonight?","When did a stranger's kindness last surprise you?","Which sound do you never want to forget?"]}
 };
-let L = "az";
-try{ L = localStorage.getItem("fener_lang") || ((navigator.language||"").startsWith("az")?"az":"en") }catch(e){}
+const L = "en";
 const t = k => T[L][k];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -270,17 +263,17 @@ const myCity = tz.split("/").pop().replace(/_/g," ");
 const nowTime = () => new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",hour12:false});
 const BAD = /(https?:\/\/|www\.|\.(com|net|org|az|ru|io)\b|@[a-z0-9_]{3,}|\+?\d[\d\s\-]{7,}\d|t\.me|instagram|telegram|whatsapp|snapchat)/i;
 
-/* ====== DEMO (yerli) məlumat qatı ====== */
+/* ====== DEMO (local) data layer ====== */
 const SAMPLE = [
  ["Tokyo","03:12","#b9a4ff","I moved here alone six months ago. The city never sleeps but somehow I'm the loneliest person in it."],
- ["Baku","23:40","#ffb48a","Dənizə baxıb düşünürəm: bu küləyi indi başqa kim hiss edir?"],
+ ["Baku","23:40","#ffb48a","Looking at the sea and wondering: who else is feeling this wind right now?"],
  ["Lagos","20:05","#7fe0c3","Got my first job offer today. Told nobody yet. Telling a lantern feels right."],
- ["Buenos Aires","16:22","#ff6f91","¿Alguien más siente que los domingos duran una semana?"],
- ["Istanbul","22:41","#ffb48a","Annem bugün ilk kez 'seninle gurur duyuyorum' dedi. 31 yaşındayım."],
+ ["Buenos Aires","16:22","#ff6f91","Does anyone else feel like Sundays last a whole week?"],
+ ["Istanbul","22:41","#ffb48a","Today my mom said 'I'm proud of you' for the first time. I'm 31."],
  ["Berlin","20:58","#b9a4ff","Learning to play piano at 40. My neighbours are very patient people."],
  ["Toronto","14:30","#7fe0c3","What's a song that always makes you call someone you love?"],
  ["Mumbai","01:11","#ff6f91","Exam tomorrow. Studying by lantern-light, metaphorically."],
- ["São Paulo","16:47","#ffb48a","Meu cachorro aprendeu a abrir a geladeira. Estou com medo e orgulhoso."],
+ ["São Paulo","16:47","#ffb48a","My dog learned to open the fridge. I'm scared and proud."],
  ["Tbilisi","23:59","#7fe0c3","One minute until tomorrow. Make a wish with me?"],
  ["Seoul","04:20","#b9a4ff","Can't sleep. Counting lanterns instead of sheep."],
  ["Cairo","21:33","#ffb48a","My grandmother's recipe finally tasted like hers. I cried a little."]
@@ -320,7 +313,7 @@ const demoApi = {
  isMine(l){return !!l.mine}
 };
 
-/* ====== SUPABASE məlumat qatı ====== */
+/* ====== SUPABASE data layer ====== */
 function supaApi(){
  const sb = window.supabase.createClient(CONFIG.url, CONFIG.anonKey, {auth:{persistSession:true}});
  let mineIds = new Set();
@@ -386,7 +379,6 @@ function applyLang(){
   document.querySelectorAll("[data-t]").forEach(el=>{
     const k=el.dataset.t; if(k==="h1html") el.innerHTML=t(k); else el.textContent=t(k);
   });
-  $("#langBtn").textContent = L==="az"?"EN":"AZ"; $("#stH").textContent = L==="az"?"24 saat":"24h";
   const day = Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
   $("#qText").textContent = t("qs")[day % t("qs").length];
   $("#steps").innerHTML = t("steps").map((s,i)=>`<div style="--c:${COLORS[i]}"><i></i><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("");
@@ -416,9 +408,7 @@ document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",
 document.querySelectorAll(".dlg").forEach(d=>d.addEventListener("click",e=>{ if(e.target===d && d.id!=="ageDlg") open(null) }));
 document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("#ageDlg").classList.contains("on")) open(null) });
 
-$("#langBtn").addEventListener("click",()=>{ L = L==="az"?"en":"az"; try{localStorage.setItem("fener_lang",L)}catch(e){} applyLang(); if(!$("#drawer").classList.contains("on")) return; curThread?openChat(curThread):showList(); });
-
-/* buraxmaq */
+/* release */
 $("#colors").innerHTML = COLORS.map(c=>`<button type="button" style="--c:${c}" data-c="${c}" aria-label="${c}" aria-pressed="${c===color}"></button>`).join("");
 $("#colors").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; color=b.dataset.c; document.querySelectorAll("#colors button").forEach(x=>x.setAttribute("aria-pressed",x===b)); });
 $("#relText").addEventListener("input",e=>{ $("#relCnt").textContent = e.target.value.length+"/240"; });
@@ -441,7 +431,7 @@ $("#relGo").addEventListener("click",async()=>{
   $("#relGo").disabled=false;
 });
 
-/* oxumaq */
+/* read */
 function readLantern(l){
   current = l; const mine = api.isMine(l);
   $("#rdDot").style.setProperty("--c", l.color);
@@ -458,7 +448,7 @@ $("#rdReply").addEventListener("click",async()=>{
   catch(e){ $("#rdErr").textContent=t("fail"); }
 });
 
-/* söhbətlər */
+/* chats */
 function drawer(on){ $("#drawer").classList.toggle("on",on); if(on && !curThread) showList(); }
 $("#chatsBtn").addEventListener("click",()=>{ curThread=null; drawer(true); });
 $("#dClose").addEventListener("click",()=>{ drawer(false); unsub(); curThread=null; });
@@ -497,14 +487,14 @@ async function openChat(th, fresh){
 $("#endBtn").addEventListener("click",async()=>{ if(!curThread) return; await api.close(curThread.id).catch(()=>{}); curThread.closed=true; openChat(curThread); refreshCount(); });
 $("#repChat").addEventListener("click",async()=>{ if(!curThread) return; await api.report(curThread.lantern_id).catch(()=>{}); await api.close(curThread.id).catch(()=>{}); curThread.closed=true; openChat(curThread); bubble({sys:1,body:t("reported")}); refreshCount(); });
 
-/* yaş qapısı */
+/* age gate */
 let ok=false; try{ ok = localStorage.getItem("fener_age")==="1" }catch(e){}
 $("#ageOk").addEventListener("click",()=>{ try{localStorage.setItem("fener_age","1")}catch(e){} open(null); });
 if(!ok) open("#ageDlg");
 
-/* dəniz parıltıları */
+/* sea glints */
 $("#sea").innerHTML = Array.from({length:22},(_,i)=>{const t=4+i*4.2,w=8+((i*37)%30)*(1-i/30);return `<i style="--t:${t}%;--l:${62-w/2+((i*13)%9-4)}%;--w:${w}%;--o:${(1-i/24).toFixed(2)}"></i>`}).join("");
-/* başlanğıc */
+/* start */
 applyLang();
 (async()=>{
   try{
