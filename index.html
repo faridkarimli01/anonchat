@@ -91,6 +91,7 @@ header .btn{min-height:44px;padding:8px 16px;font-size:15px}
     <div class="row">
       <button class="btn" id="releaseBtn" data-t="release">Release a lantern</button>
       <button class="btn" id="catchBtn" data-t="catch">Catch a random one</button>
+      <button class="btn" id="mapBtn" data-t="map">Explore lantern map</button>
     </div>
     <div><span id="demoNote"></span></div>
   </div></div>
@@ -189,6 +190,61 @@ textarea{width:100%;min-height:130px;font:16px/1.5 Archivo,sans-serif;padding:14
 </div></div>
 
 <style>
+/* Lantern map */
+#mapBtn{background:var(--pink)}
+#mapView{position:fixed;inset:0;z-index:18;display:none;flex-direction:column;background:radial-gradient(ellipse at 50% 35%,#4a1450 0,#2a0d3a 45%,#12061b 100%);color:var(--paper)}
+#mapView.on{display:flex}
+.mh{display:flex;align-items:center;gap:14px;padding:14px 18px;background:linear-gradient(90deg,var(--pink),var(--tang));color:var(--ink);border-bottom:4px solid var(--ink)}
+.mh h2{padding-right:.2em;font-size:clamp(28px,4vw,44px);transform:skewX(-8deg);transform-origin:left;white-space:nowrap}
+.mh p{margin:0 auto 0 0;font-weight:700;font-size:14px;line-height:1.3}
+.mh p b{display:block;font-weight:800}
+#mapBox{position:relative;flex:1;overflow:hidden;touch-action:none}
+#mapBox svg{display:block;width:100%;height:100%}
+#mapMsg{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:18px;pointer-events:none}
+#mapMsg:empty{display:none}
+.sphere{fill:#1d0a2b}
+.grat{fill:none;stroke:#ffffff10;stroke-width:.5}
+.land{fill:#3a1450;stroke:#12061b;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s}
+.land:hover{fill:#4d1a63}
+.land.has{fill:#7a1a5e}
+.land.has:hover{fill:#a3245f}
+.land.sel{fill:#c4255f}
+.ml{cursor:pointer;outline:none}
+.ml .bob{animation:bob 3.2s ease-in-out infinite alternate;transform-box:fill-box}
+.ml .glow{opacity:.55;filter:blur(5px)}
+.ml .lb{stroke:#12061b;stroke-width:1.2}
+.ml .cap{fill:#12061b}
+.ml.mine .ring{fill:none;stroke:var(--paper);stroke-width:1.4;stroke-dasharray:3 2}
+.ml:hover .glow,.ml:focus-visible .glow{opacity:.95}
+.ml:focus-visible .lb{stroke:var(--gold);stroke-width:2.4}
+@keyframes bob{from{transform:translateY(1.5px)}to{transform:translateY(-2.5px)}}
+#mapTip{position:absolute;z-index:2;max-width:260px;padding:8px 10px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--pink);font-size:13px;font-weight:600;line-height:1.35;pointer-events:none;display:none}
+#mapTip b{display:block;font-weight:800}
+#mapSheet{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:12px 14px 16px;background:linear-gradient(0deg,#12061b 60%,#12061b00);display:none}
+#mapSheet.on{display:block}
+#mapSheet h3{font-size:26px;transform:skewX(-8deg);transform-origin:left;margin:0 0 10px;text-shadow:2px 2px 0 var(--pink)}
+.mcards{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.mcard{flex:0 0 min(260px,78vw);scroll-snap-align:start;text-align:left;padding:12px 14px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--c)}
+.mcard b{display:block;font-weight:700;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mcard span{display:block;margin-top:6px;font-size:12px;font-weight:800;color:var(--mute)}
+.mzoom{position:absolute;z-index:2;right:14px;top:14px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:600px){.mh{gap:8px;padding:12px 14px}.mh p{font-size:12px}.mh p span{display:none}}
+</style>
+<div id="mapView" role="dialog" aria-modal="true" aria-labelledby="mapH">
+  <div class="mh">
+    <h2 id="mapH" data-t="mapH">Lantern map</h2>
+    <p><b id="mapCount"></b><span data-t="mapHint"></span></p>
+    <button class="x" id="mapClose" aria-label="Close">×</button>
+  </div>
+  <div id="mapBox">
+    <div class="mzoom"><button class="x" id="mapIn" aria-label="Zoom in">+</button><button class="x" id="mapOut" aria-label="Zoom out">−</button></div>
+    <div id="mapMsg"></div>
+    <div id="mapTip"></div>
+    <div id="mapSheet"><h3 id="mapSheetH"></h3><div class="mcards" id="mapCards"></div></div>
+  </div>
+</div>
+
+<style>
 /* Chat panel — styled like a phone */
 #drawer{position:fixed;z-index:15;top:12px;right:12px;bottom:12px;width:min(400px,calc(100% - 24px));background:#1b0a26;border:4px solid var(--ink);border-radius:34px;box-shadow:0 0 0 3px var(--pink),12px 12px 0 var(--ink);transform:translateX(calc(100% + 40px));transition:transform .35s cubic-bezier(.2,1.2,.4,1);display:flex;flex-direction:column;overflow:hidden;color:var(--paper)}
 #drawer.on{transform:none}
@@ -237,6 +293,7 @@ const CONFIG = { url: "https://mwuzrkkqmuiiybwkfvrz.supabase.co", anonKey: "sb_p
 const COLORS = ["#ffb48a","#ff6f91","#7fe0c3","#b9a4ff"];
 const T = {
  en:{chats:"My chats",h1html:'Throw it to the sky.',lead:"No names, no profiles, no followers. Write your thought on a lantern and let it go. If someone catches it, a private 24-hour chat opens for the two of you — then everything burns out.",release:"Release a lantern",catch:"Catch a random one",stLan:"lanterns in the sky now",stCity:"cities",stLife:"until everything fades",howH:"Not a social network. A sunset sky.",safeH:"Anonymous, not lawless.",foot:"Sky of Lanterns · 18+ · Nothing lasts forever",ageH:"Before you go up",ageP:"Sky of Lanterns is for people over 18 only. Nobody shares their name, number or address here. Abuse, harassment, spam and illegal content are put out immediately.",ageOk:"I'm 18+ and accept the rules",relH:"What goes on your lantern?",relP:'A thought, a question, a confession, or just "hi". Up to 240 characters. No links or contact details.',cancel:"Cancel",send:"Release",report:"Report",letGo:"Let it float",reply:"Reply",sendMsg:"Send",end:"End chat",
+  map:"Explore lantern map",mapH:"Lantern map",mapHint:"Tap a lantern to read it, or a country to see its lanterns.",mapLoad:"Unfolding the map…",mapFail:"Couldn't load the map. Check your connection and try again.",lantern:"lantern",lanterns:"lanterns",country:"country",countries:"countries",noLanterns:"No lanterns here yet",atSea:"Drifting at sea",
   demo:"Demo mode: lanterns in the sky are samples, and what you write stays in this browser only.",someone:"Someone in",at:"at",yours:"This is your lantern",noChats:"No chats yet. Catch a lantern and reply — or release your own and wait.",you:"you",left:"hours until it fades",ended:"This chat has been put out.",reported:"Report received. Thank you.",tooShort:"Write at least 3 characters.",noLinks:"No links, emails or phone numbers — everyone here is anonymous.",rate:"Slow down a little — you're releasing lanterns too often.",demoChat:"Demo mode: once connected to a real server, the other person's replies appear here live.",opened:"Chat opened. Be kind and don't share personal details.",newReply:"Someone replied to your lantern",empty:"The sky is empty right now. Be the first to release a lantern.",mineHint:"Your lantern",fail:"Didn't work, try again.",
   steps:[["Write","One sentence. No name, no photo, no history. Just what's on your mind now."],["Release","Your lantern rises with your city's name and local time."],["Get caught","Anyone, anywhere can open it and reply — one to one, privately."],["Fade","After 24 hours the lantern and the chat disappear. No trace."]],
   rules:["18+ only. Any content that harms children is removed and reported immediately.","Sharing names, phone numbers, addresses, social handles or links is not allowed — it protects you and the other person.","Every lantern and chat has a Report button. A lantern with 3 reports goes out automatically.","Anti-spam: at most 3 lanterns per 10 minutes and 20 messages per minute.","No sign-up: your browser gets a hidden random identity. Clear it and you're someone new."]}
@@ -386,6 +443,7 @@ function renderSky(){
   }).join("");
   $("#stLan").textContent = all.length;
   $("#stCity").textContent = new Set(all.map(l=>l.city)).size;
+  if(typeof mapOn!=="undefined" && mapOn && world) drawMap();
 }
 
 function open(id){ document.querySelectorAll(".dlg").forEach(d=>d.classList.remove("on")); if(id) $(id).classList.add("on"); }
@@ -470,6 +528,148 @@ async function openChat(th, fresh){
 }
 $("#endBtn").addEventListener("click",async()=>{ if(!curThread) return; await api.close(curThread.id).catch(()=>{}); curThread.closed=true; openChat(curThread); refreshCount(); });
 $("#repChat").addEventListener("click",async()=>{ if(!curThread) return; await api.report(curThread.lantern_id).catch(()=>{}); await api.close(curThread.id).catch(()=>{}); curThread.closed=true; openChat(curThread); bubble({sys:1,body:t("reported")}); refreshCount(); });
+
+const CITY_LL={"mumbai":[19.08,72.88],"delhi":[28.61,77.21],"newdelhi":[28.61,77.21],"andorra":[42.5,1.52],"dubai":[25.3,55.3],"kabul":[34.52,69.2],"antigua":[17.05,-61.8],"anguilla":[18.2,-63.07],"tirane":[41.33,19.83],"yerevan":[40.18,44.5],"luanda":[-8.8,13.23],"mcmurdo":[-77.83,166.6],"casey":[-66.28,110.52],"davis":[-68.58,77.97],"dumontdurville":[-66.67,140.02],"mawson":[-67.6,62.88],"palmer":[-64.8,-64.1],"rothera":[-67.57,-68.13],"syowa":[-69.01,39.59],"troll":[-72.01,2.53],"vostok":[-78.4,106.9],"buenosaires":[-34.6,-58.45],"cordoba":[-31.4,-64.18],"salta":[-24.78,-65.42],"jujuy":[-24.18,-65.3],"tucuman":[-26.82,-65.22],"catamarca":[-28.47,-65.78],"larioja":[-29.43,-66.85],"sanjuan":[-31.53,-68.52],"mendoza":[-32.88,-68.82],"sanluis":[-33.32,-66.35],"riogallegos":[-51.63,-69.22],"ushuaia":[-54.8,-68.3],"pagopago":[-14.27,-170.7],"vienna":[48.22,16.33],"lordhowe":[-31.55,159.08],"macquarie":[-54.5,158.95],"hobart":[-42.88,147.32],"melbourne":[-37.82,144.97],"sydney":[-33.87,151.22],"brokenhill":[-31.95,141.45],"brisbane":[-27.47,153.03],"lindeman":[-20.27,149.0],"adelaide":[-34.92,138.58],"darwin":[-12.47,130.83],"perth":[-31.95,115.85],"eucla":[-31.72,128.87],"aruba":[12.5,-69.97],"mariehamn":[60.1,19.95],"baku":[40.38,49.85],"sarajevo":[43.87,18.42],"barbados":[13.1,-59.62],"dhaka":[23.72,90.42],"brussels":[50.83,4.33],"ouagadougou":[12.37,-1.52],"sofia":[42.68,23.32],"bahrain":[26.38,50.58],"bujumbura":[-3.38,29.37],"portonovo":[6.48,2.62],"stbarthelemy":[17.88,-62.85],"bermuda":[32.28,-64.77],"brunei":[4.93,114.92],"lapaz":[-16.5,-68.15],"kralendijk":[12.15,-68.28],"noronha":[-3.85,-32.42],"belem":[-1.45,-48.48],"fortaleza":[-3.72,-38.5],"recife":[-8.05,-34.9],"araguaina":[-7.2,-48.2],"maceio":[-9.67,-35.72],"bahia":[-12.98,-38.52],"saopaulo":[-23.53,-46.62],"campogrande":[-20.45,-54.62],"cuiaba":[-15.58,-56.08],"santarem":[-2.43,-54.87],"portovelho":[-8.77,-63.9],"boavista":[2.82,-60.67],"manaus":[-3.13,-60.02],"eirunepe":[-6.67,-69.87],"riobranco":[-9.97,-67.8],"nassau":[25.08,-77.35],"thimphu":[27.47,89.65],"gaborone":[-24.65,25.92],"minsk":[53.9,27.57],"belize":[17.5,-88.2],"stjohns":[47.57,-52.72],"halifax":[44.65,-63.6],"glacebay":[46.2,-59.95],"moncton":[46.1,-64.78],"goosebay":[53.33,-60.42],"blancsablon":[51.42,-57.12],"toronto":[43.65,-79.38],"iqaluit":[63.73,-68.47],"atikokan":[48.76,-91.62],"winnipeg":[49.88,-97.15],"resolute":[74.7,-94.83],"rankininlet":[62.82,-92.08],"regina":[50.4,-104.65],"swiftcurrent":[50.28,-107.83],"edmonton":[53.55,-113.47],"cambridgebay":[69.11,-105.05],"inuvik":[68.35,-133.72],"vancouver":[49.27,-123.12],"creston":[49.1,-116.52],"dawsoncreek":[55.77,-120.23],"fortnelson":[58.8,-122.7],"whitehorse":[60.72,-135.05],"dawson":[64.07,-139.42],"cocos":[-12.17,96.92],"kinshasa":[-4.3,15.3],"lubumbashi":[-11.67,27.47],"bangui":[4.37,18.58],"brazzaville":[-4.27,15.28],"zurich":[47.38,8.53],"abidjan":[5.32,-4.03],"rarotonga":[-21.23,-159.77],"santiago":[-33.45,-70.67],"coyhaique":[-45.57,-72.07],"puntaarenas":[-53.15,-70.92],"easter":[-27.15,-109.43],"douala":[4.05,9.7],"shanghai":[31.23,121.47],"urumqi":[43.8,87.58],"bogota":[4.6,-74.08],"costarica":[9.93,-84.08],"havana":[23.13,-82.37],"capeverde":[14.92,-23.52],"curacao":[12.18,-69.0],"christmas":[-10.42,105.72],"nicosia":[35.17,33.37],"famagusta":[35.12,33.95],"prague":[50.08,14.43],"berlin":[52.5,13.37],"busingen":[47.7,8.68],"djibouti":[11.6,43.15],"copenhagen":[55.67,12.58],"dominica":[15.3,-61.4],"santodomingo":[18.47,-69.9],"algiers":[36.78,3.05],"guayaquil":[-2.17,-79.83],"galapagos":[-0.9,-89.6],"tallinn":[59.42,24.75],"cairo":[30.05,31.25],"elaaiun":[27.15,-13.2],"asmara":[15.33,38.88],"madrid":[40.4,-3.68],"ceuta":[35.88,-5.32],"canary":[28.1,-15.4],"addisababa":[9.03,38.7],"helsinki":[60.17,24.97],"fiji":[-18.13,178.42],"stanley":[-51.7,-57.85],"chuuk":[7.42,151.78],"pohnpei":[6.97,158.22],"kosrae":[5.32,162.98],"faroe":[62.02,-6.77],"paris":[48.87,2.33],"libreville":[0.38,9.45],"london":[51.51,-0.13],"grenada":[12.05,-61.75],"tbilisi":[41.72,44.82],"cayenne":[4.93,-52.33],"guernsey":[49.45,-2.54],"accra":[5.55,-0.22],"gibraltar":[36.13,-5.35],"nuuk":[64.18,-51.73],"danmarkshavn":[76.77,-18.67],"scoresbysund":[70.48,-21.97],"thule":[76.57,-68.78],"banjul":[13.47,-16.65],"conakry":[9.52,-13.72],"guadeloupe":[16.23,-61.53],"malabo":[3.75,8.78],"athens":[37.97,23.72],"southgeorgia":[-54.27,-36.53],"guatemala":[14.63,-90.52],"guam":[13.47,144.75],"bissau":[11.85,-15.58],"guyana":[6.8,-58.17],"hongkong":[22.28,114.15],"tegucigalpa":[14.1,-87.22],"zagreb":[45.8,15.97],"portauprince":[18.53,-72.33],"budapest":[47.5,19.08],"jakarta":[-6.17,106.8],"pontianak":[-0.03,109.33],"makassar":[-5.12,119.4],"jayapura":[-2.53,140.7],"dublin":[53.33,-6.25],"jerusalem":[31.78,35.22],"isleofman":[54.15,-4.47],"kolkata":[22.53,88.37],"chagos":[-7.33,72.42],"baghdad":[33.35,44.42],"tehran":[35.67,51.43],"reykjavik":[64.15,-21.85],"rome":[41.9,12.48],"jersey":[49.18,-2.11],"jamaica":[17.97,-76.79],"amman":[31.95,35.93],"tokyo":[35.65,139.74],"nairobi":[-1.28,36.82],"bishkek":[42.9,74.6],"phnompenh":[11.55,104.92],"tarawa":[1.42,173.0],"kanton":[-2.78,-171.72],"kiritimati":[1.87,-157.33],"comoro":[-11.68,43.27],"stkitts":[17.3,-62.72],"pyongyang":[39.02,125.75],"seoul":[37.55,126.97],"kuwait":[29.33,47.98],"cayman":[19.3,-81.38],"almaty":[43.25,76.95],"qyzylorda":[44.8,65.47],"qostanay":[53.2,63.62],"aqtobe":[50.28,57.17],"aqtau":[44.52,50.27],"atyrau":[47.12,51.93],"oral":[51.22,51.35],"vientiane":[17.97,102.6],"beirut":[33.88,35.5],"stlucia":[14.02,-61.0],"vaduz":[47.15,9.52],"colombo":[6.93,79.85],"monrovia":[6.3,-10.78],"maseru":[-29.47,27.5],"vilnius":[54.68,25.32],"luxembourg":[49.6,6.15],"riga":[56.95,24.1],"tripoli":[32.9,13.18],"casablanca":[33.65,-7.58],"monaco":[43.7,7.38],"chisinau":[47.0,28.83],"podgorica":[42.43,19.27],"marigot":[18.07,-63.08],"antananarivo":[-18.92,47.52],"majuro":[7.15,171.2],"kwajalein":[9.08,167.33],"skopje":[41.98,21.43],"bamako":[12.65,-8.0],"yangon":[16.78,96.17],"ulaanbaatar":[47.92,106.88],"hovd":[48.02,91.65],"macau":[22.2,113.54],"saipan":[15.2,145.75],"martinique":[14.6,-61.08],"nouakchott":[18.1,-15.95],"montserrat":[16.72,-62.22],"malta":[35.9,14.52],"mauritius":[-20.17,57.5],"maldives":[4.17,73.5],"blantyre":[-15.78,35.0],"mexicocity":[19.4,-99.15],"cancun":[21.08,-86.77],"merida":[20.97,-89.62],"monterrey":[25.67,-100.32],"matamoros":[25.83,-97.5],"chihuahua":[28.63,-106.08],"ciudadjuarez":[31.73,-106.48],"ojinaga":[29.57,-104.42],"mazatlan":[23.22,-106.42],"bahiabanderas":[20.8,-105.25],"hermosillo":[29.07,-110.97],"tijuana":[32.53,-117.02],"kualalumpur":[3.17,101.7],"kuching":[1.55,110.33],"maputo":[-25.97,32.58],"windhoek":[-22.57,17.1],"noumea":[-22.27,166.45],"niamey":[13.52,2.12],"norfolk":[-29.05,167.97],"lagos":[6.45,3.4],"managua":[12.15,-86.28],"amsterdam":[52.37,4.9],"oslo":[59.92,10.75],"kathmandu":[27.72,85.32],"nauru":[-0.52,166.92],"niue":[-19.02,-169.92],"auckland":[-36.87,174.77],"chatham":[-43.95,-176.55],"muscat":[23.6,58.58],"panama":[8.97,-79.53],"lima":[-12.05,-77.05],"tahiti":[-17.53,-149.57],"marquesas":[-9.0,-139.5],"gambier":[-23.13,-134.95],"portmoresby":[-9.5,147.17],"bougainville":[-6.22,155.57],"manila":[14.59,120.97],"karachi":[24.87,67.05],"warsaw":[52.25,21.0],"miquelon":[47.05,-56.33],"pitcairn":[-25.07,-130.08],"puertorico":[18.47,-66.11],"gaza":[31.5,34.47],"hebron":[31.53,35.09],"lisbon":[38.72,-9.13],"madeira":[32.63,-16.9],"azores":[37.73,-25.67],"palau":[7.33,134.48],"asuncion":[-25.27,-57.67],"qatar":[25.28,51.53],"reunion":[-20.87,55.47],"bucharest":[44.43,26.1],"belgrade":[44.83,20.5],"kaliningrad":[54.72,20.5],"moscow":[55.76,37.62],"simferopol":[44.95,34.1],"kirov":[58.6,49.65],"volgograd":[48.73,44.42],"astrakhan":[46.35,48.05],"saratov":[51.57,46.03],"ulyanovsk":[54.33,48.4],"samara":[53.2,50.15],"yekaterinburg":[56.85,60.6],"omsk":[55.0,73.4],"novosibirsk":[55.03,82.92],"barnaul":[53.37,83.75],"tomsk":[56.5,84.97],"novokuznetsk":[53.75,87.12],"krasnoyarsk":[56.02,92.83],"irkutsk":[52.27,104.33],"chita":[52.05,113.47],"yakutsk":[62.0,129.67],"khandyga":[62.66,135.55],"vladivostok":[43.17,131.93],"ustnera":[64.56,143.23],"magadan":[59.57,150.8],"sakhalin":[46.97,142.7],"srednekolymsk":[67.47,153.72],"kamchatka":[53.02,158.65],"anadyr":[64.75,177.48],"kigali":[-1.95,30.07],"riyadh":[24.63,46.72],"guadalcanal":[-9.53,160.2],"mahe":[-4.67,55.47],"khartoum":[15.6,32.53],"stockholm":[59.33,18.05],"singapore":[1.28,103.85],"sthelena":[-15.92,-5.7],"ljubljana":[46.05,14.52],"longyearbyen":[78.0,16.0],"bratislava":[48.15,17.12],"freetown":[8.5,-13.25],"sanmarino":[43.92,12.47],"dakar":[14.67,-17.43],"mogadishu":[2.07,45.37],"paramaribo":[5.83,-55.17],"juba":[4.85,31.62],"saotome":[0.33,6.73],"elsalvador":[13.7,-89.2],"lowerprinces":[18.05,-63.05],"damascus":[33.5,36.3],"mbabane":[-26.3,31.1],"grandturk":[21.47,-71.13],"ndjamena":[12.12,15.05],"kerguelen":[-49.35,70.22],"lome":[6.13,1.22],"bangkok":[13.75,100.52],"dushanbe":[38.58,68.8],"fakaofo":[-9.37,-171.23],"dili":[-8.55,125.58],"ashgabat":[37.95,58.38],"tunis":[36.8,10.18],"tongatapu":[-21.13,-175.2],"istanbul":[41.02,28.97],"portofspain":[10.65,-61.52],"funafuti":[-8.52,179.22],"taipei":[25.05,121.5],"daressalaam":[-6.8,39.28],"kyiv":[50.43,30.52],"kampala":[0.32,32.42],"midway":[28.22,-177.37],"wake":[19.28,166.62],"newyork":[40.71,-74.01],"detroit":[42.33,-83.05],"louisville":[38.25,-85.76],"monticello":[36.83,-84.85],"indianapolis":[39.77,-86.16],"vincennes":[38.68,-87.53],"winamac":[41.05,-86.6],"marengo":[38.38,-86.34],"petersburg":[38.49,-87.28],"vevay":[38.75,-85.07],"chicago":[41.85,-87.65],"tellcity":[37.95,-86.76],"knox":[41.3,-86.62],"menominee":[45.11,-87.61],"center":[47.12,-101.3],"newsalem":[46.84,-101.41],"beulah":[47.26,-101.78],"denver":[39.74,-104.98],"boise":[43.61,-116.2],"phoenix":[33.45,-112.07],"losangeles":[34.05,-118.24],"anchorage":[61.22,-149.9],"juneau":[58.3,-134.42],"sitka":[57.18,-135.3],"metlakatla":[55.13,-131.58],"yakutat":[59.55,-139.73],"nome":[64.5,-165.41],"adak":[51.88,-176.66],"honolulu":[21.31,-157.86],"montevideo":[-34.91,-56.21],"samarkand":[39.67,66.8],"tashkent":[41.33,69.3],"vatican":[41.9,12.45],"stvincent":[13.15,-61.23],"caracas":[10.5,-66.93],"tortola":[18.45,-64.62],"stthomas":[18.35,-64.93],"hochiminh":[10.75,106.67],"efate":[-17.67,168.42],"wallis":[-13.3,-176.17],"apia":[-13.83,-171.73],"aden":[12.75,45.2],"mayotte":[-12.78,45.23],"johannesburg":[-26.25,28.0],"lusaka":[-15.42,28.28],"harare":[-17.83,31.05]};
+
+/* ====== Lantern map ====== */
+const MAP_LIBS = ["https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js","https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"];
+const WORLD_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json";
+const normCity = s => String(s||"").normalize("NFD").toLowerCase().replace(/[^a-z]/g,"");
+let mapOn = false, mapReady = null, world = null, mapState = null, selCountry = null;
+const loadScript = src => new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
+function seeded(seedStr){ let h=[...String(seedStr)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,2166136261); return ()=>{ h^=h<<13; h>>>=0; h^=h>>17; h^=h<<5; h>>>=0; return h/4294967296; }; }
+
+function ensureMap(){
+  if(!mapReady) mapReady = (async()=>{
+    for(const s of MAP_LIBS) await loadScript(s);
+    const topo = await fetch(WORLD_URL).then(r=>{ if(!r.ok) throw new Error("map"); return r.json(); });
+    const feats = topojson.feature(topo, topo.objects.countries).features.filter(f=>f.id!=="010"); // no Antarctica
+    feats.forEach(f=>{ f.bounds = d3.geoBounds(f); });
+    world = feats;
+  })().catch(e=>{ mapReady=null; throw e; });
+  return mapReady;
+}
+function inBounds(f,p){ const [[x0,y0],[x1,y1]]=f.bounds; return p[1]>=y0-.5 && p[1]<=y1+.5 && (x0<=x1 ? (p[0]>=x0-.5 && p[0]<=x1+.5) : (p[0]>=x0 || p[0]<=x1)); }
+function countryAt(p){ return world.find(f=>inBounds(f,p) && d3.geoContains(f,p)) || null; }
+
+/* Work out where each lantern sits: inside its country's borders, near its city */
+function placeLanterns(){
+  return all.map(l=>{
+    const rnd = seeded(l.id), ll = CITY_LL[normCity(l.city)];
+    if(!ll){ // unknown place: drifting over the Pacific
+      return {l, country:null, p:[-160+rnd()*30, -15+rnd()*35]};
+    }
+    let p = [ll[1], ll[0]], c = countryAt(p);
+    if(!c){ // coastal city just outside the simplified borders: step inland
+      outer: for(const r of [.4,.8,1.4,2.2,3.2]) for(let a=0;a<12;a++){
+        const q=[p[0]+r*Math.cos(a*Math.PI/6)/Math.cos(p[1]*Math.PI/180), p[1]+r*Math.sin(a*Math.PI/6)];
+        const f=countryAt(q); if(f){ c=f; p=q; break outer; }
+      }
+    }
+    if(c){
+      const [[x0,y0],[x1,y1]] = c.bounds;
+      const span = Math.max(.6, Math.min(4, Math.min((x1-x0+360)%360||1, y1-y0)*.22));
+      // pick a spot near the city that sits well inside the borders (its neighbours are inside too)
+      const deep = (q,d)=>[[d,0],[-d,0],[0,d],[0,-d]].every(([dx,dy])=>{ const z=[q[0]+dx,q[1]+dy]; return inBounds(c,z)&&d3.geoContains(c,z); });
+      let best=null;
+      for(const d of [Math.min(.6,span*.25), Math.min(.3,span*.12), 0]){
+        for(let i=0;i<40 && !best;i++){
+          const r = (span+d*2)*Math.sqrt(rnd()), a = rnd()*Math.PI*2;
+          const q = [p[0]+r*Math.cos(a)/Math.cos(p[1]*Math.PI/180), p[1]+r*Math.sin(a)];
+          if(inBounds(c,q) && d3.geoContains(c,q) && (d===0 || deep(q,d))) best=q;
+        }
+        if(best) break;
+      }
+      if(best) p=best;
+    }
+    return {l, country:c, p};
+  });
+}
+
+function drawMap(){
+  const box = $("#mapBox"), W = box.clientWidth, H = box.clientHeight;
+  d3.select(box).select("svg").remove();
+  const svg = d3.select(box).insert("svg","#mapMsg").attr("viewBox",`0 0 ${W} ${H}`).attr("aria-label",t("mapH"));
+  const proj = d3.geoNaturalEarth1().fitExtent([[12,12],[W-12,H-12]], {type:"Sphere"});
+  const path = d3.geoPath(proj);
+  const g = svg.append("g");
+  g.append("path").attr("class","sphere").attr("d",path({type:"Sphere"}));
+  g.append("path").attr("class","grat").attr("d",path(d3.geoGraticule10()));
+  const placed = placeLanterns();
+  const byC = new Map(); placed.forEach(x=>{ const k=x.country?x.country.id:"sea"; if(!byC.has(k)) byC.set(k,[]); byC.get(k).push(x); });
+  g.append("g").selectAll("path").data(world).join("path")
+    .attr("class",f=>"land"+(byC.has(f.id)?" has":"")+(selCountry===f.id?" sel":""))
+    .attr("d",path)
+    .on("mousemove",(e,f)=>{ const n=(byC.get(f.id)||[]).length; tip(e, `<b>${esc(f.properties.name)}</b>${n?n+" "+t(n===1?"lantern":"lanterns"):esc(t("noLanterns"))}`); })
+    .on("mouseleave",()=>tip())
+    .on("click",(e,f)=>{ e.stopPropagation(); focusCountry(f, byC.get(f.id)||[]); });
+  const lg = g.append("g");
+  const ml = lg.selectAll("g").data(placed.filter(x=>proj(x.p))).join("g")
+    .attr("class",x=>"ml"+(api.isMine(x.l)?" mine":"")).attr("tabindex",0).attr("role","button")
+    .attr("aria-label",x=>`${x.l.city}: ${x.l.body}`)
+    .attr("transform",x=>`translate(${proj(x.p)})`)
+    .on("mousemove",(e,x)=>tip(e, `<b>${esc(api.isMine(x.l)?t("yours"):x.l.city+" · "+x.l.local_time)}</b>${esc(x.l.body.length>70?x.l.body.slice(0,70)+"…":x.l.body)}`))
+    .on("mouseleave",()=>tip())
+    .on("click",(e,x)=>{ e.stopPropagation(); tip(); readLantern(x.l); })
+    .on("keydown",(e,x)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); readLantern(x.l); } });
+  const inner = ml.append("g").attr("class","sc").append("g").attr("class","bob").style("animation-delay",(x,i)=>(-(i%7)*.45)+"s");
+  inner.append("circle").attr("class","glow").attr("r",9).attr("fill",x=>x.l.color);
+  inner.append("circle").attr("class","ring").attr("r",10.5).attr("cy",-.5).attr("fill","none");
+  inner.append("path").attr("class","lb").attr("d","M-4.6,-6.4 Q0,-8.6 4.6,-6.4 Q6.4,-.5 3.6,4.6 L-3.6,4.6 Q-6.4,-.5 -4.6,-6.4Z").attr("fill",x=>x.l.color);
+  inner.append("ellipse").attr("rx",2).attr("ry",3).attr("cy",-.5).attr("fill","#fffbe8").attr("opacity",.8);
+  inner.append("rect").attr("class","cap").attr("x",-2.2).attr("y",4.6).attr("width",4.4).attr("height",1.8).attr("rx",.6);
+
+  const zoom = d3.zoom().scaleExtent([1,14]).translateExtent([[0,0],[W,H]]).on("zoom",e=>{
+    g.attr("transform",e.transform);
+    lg.selectAll(".sc").attr("transform",`scale(${Math.max(.45, 1.15/Math.sqrt(e.transform.k))})`);
+    tip();
+  });
+  // on tall phone screens start zoomed in so the map fills the screen
+  const sb = path.bounds({type:"Sphere"}), k0 = Math.max(1, Math.min(3, (H*.7)/(sb[1][1]-sb[0][1])));
+  const c0 = k0>1.2 ? proj([35,22]) : [W/2,H/2];
+  const home = d3.zoomIdentity.translate(W/2,H/2).scale(k0).translate(-c0[0],-c0[1]);
+  svg.call(zoom).on("click",()=>{ selCountry=null; g.selectAll(".land").classed("sel",false); $("#mapSheet").classList.remove("on"); svg.transition().duration(600).call(zoom.transform,home); });
+  svg.call(zoom.transform, home);
+
+  function focusCountry(f, items){
+    selCountry = f.id; g.selectAll(".land").classed("sel",d=>d.id===f.id);
+    const [[x0,y0],[x1,y1]] = path.bounds(f), k = Math.min(10, .7/Math.max((x1-x0)/W,(y1-y0)/H));
+    svg.transition().duration(700).call(zoom.transform, d3.zoomIdentity.translate(W/2,H/2.4).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2));
+    showSheet(f.properties.name, items.map(x=>x.l));
+  }
+  const sea = byC.get("sea")||[];
+  mapState = {svg, zoom, showSea:()=>showSheet(t("atSea"), sea.map(x=>x.l))};
+  const countries = [...byC.keys()].filter(k=>k!=="sea").length;
+  $("#mapCount").textContent = `${all.length} ${t(all.length===1?"lantern":"lanterns")} · ${countries} ${t(countries===1?"country":"countries")}`;
+  if(selCountry){ const f=world.find(x=>x.id===selCountry); if(f) showSheet(f.properties.name,(byC.get(f.id)||[]).map(x=>x.l)); }
+}
+function showSheet(name, list){
+  $("#mapSheetH").textContent = `${name} · ${list.length} ${t(list.length===1?"lantern":"lanterns")}`;
+  $("#mapCards").innerHTML = list.length ? list.map(l=>`<button class="mcard" data-id="${esc(l.id)}" style="--c:${esc(l.color)}"><b>${esc(l.body)}</b><span>${esc(api.isMine(l)?t("yours"):l.city+" · "+l.local_time)}</span></button>`).join("") : `<p style="margin:0;font-weight:600">${esc(t("noLanterns"))}</p>`;
+  $("#mapSheet").classList.add("on");
+}
+$("#mapCards").addEventListener("click",e=>{ const b=e.target.closest(".mcard"); if(!b) return; const l=all.find(x=>String(x.id)===b.dataset.id); if(l) readLantern(l); });
+function tip(e, html){
+  const el=$("#mapTip"); if(!e){ el.style.display="none"; return; }
+  const r=$("#mapBox").getBoundingClientRect(); el.innerHTML=html; el.style.display="block";
+  const x=Math.min(e.clientX-r.left+14, r.width-el.offsetWidth-8), y=Math.max(8, e.clientY-r.top-el.offsetHeight-12);
+  el.style.left=x+"px"; el.style.top=y+"px";
+}
+async function openMap(){
+  mapOn = true; $("#mapView").classList.add("on"); document.body.style.overflow="hidden";
+  if(!world){ $("#mapMsg").textContent = t("mapLoad"); }
+  try{ await ensureMap(); $("#mapMsg").textContent=""; if(mapOn) drawMap(); }
+  catch(e){ $("#mapMsg").textContent = t("mapFail"); console.error(e); }
+  $("#mapClose").focus();
+}
+function closeMap(){ mapOn=false; selCountry=null; tip(); $("#mapSheet").classList.remove("on"); $("#mapView").classList.remove("on"); document.body.style.overflow=""; $("#mapBtn").focus(); }
+$("#mapBtn").addEventListener("click",openMap);
+$("#mapClose").addEventListener("click",closeMap);
+$("#mapIn").addEventListener("click",()=>{ if(mapState) mapState.svg.transition().call(mapState.zoom.scaleBy,1.6); });
+$("#mapOut").addEventListener("click",()=>{ if(mapState) mapState.svg.transition().call(mapState.zoom.scaleBy,1/1.6); });
+$("#rdReply").addEventListener("click",()=>{ if(mapOn) closeMap(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && mapOn && !document.querySelector(".dlg.on")) closeMap(); });
+let mapRsz; addEventListener("resize",()=>{ if(!mapOn||!world) return; clearTimeout(mapRsz); mapRsz=setTimeout(drawMap,200); });
 
 /* age gate */
 let ok=false; try{ ok = localStorage.getItem("fener_age")==="1" }catch(e){}
