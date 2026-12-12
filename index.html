@@ -109,19 +109,6 @@ header .btn{min-height:44px;padding:8px 16px;font-size:15px}
 </div></section>
 
 <style>
-.q{background:var(--gold);color:var(--ink)}
-.q .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;padding:64px 20px}
-.q small{display:block;font-weight:800;font-size:15px;margin-bottom:10px}
-.q h2{font-size:clamp(40px,6.4vw,84px);transform:skewX(-6deg);transform-origin:left;max-width:18ch}
-.q .btn{background:var(--pink);color:#fff}
-@media(max-width:760px){.q .wrap{grid-template-columns:1fr}}
-</style>
-<section class="q"><div class="wrap">
-  <div><small data-t="qLabel"></small><h2 id="qText"></h2></div>
-  <button class="btn" id="qBtn" data-t="qBtn">Write my answer</button>
-</div></section>
-
-<style>
 .how{background:var(--night)}
 .how .wrap{padding:72px 20px}
 .how h2{font-size:clamp(44px,6.4vw,84px);transform:skewX(-8deg);transform-origin:left;color:var(--paper);text-shadow:4px 4px 0 var(--teal),8px 8px 0 var(--ink);margin-bottom:40px;max-width:14ch}
@@ -248,11 +235,10 @@ const CONFIG = { url: "https://mwuzrkkqmuiiybwkfvrz.supabase.co", anonKey: "sb_p
 
 const COLORS = ["#ffb48a","#ff6f91","#7fe0c3","#b9a4ff"];
 const T = {
- en:{chats:"My chats",h1html:'Throw it to the sky.',lead:"No names, no profiles, no followers. Write your thought on a lantern and let it go. If someone catches it, a private 24-hour chat opens for the two of you — then everything burns out.",release:"Release a lantern",catch:"Catch a random one",stLan:"lanterns in the sky now",stCity:"cities",stLife:"until everything fades",qLabel:"Tonight's question — everyone answers the same one",qBtn:"Write my answer",howH:"Not a social network. A sunset sky.",safeH:"Anonymous, not lawless.",foot:"Fanar · 18+ · Nothing lasts forever",ageH:"Before you go up",ageP:"Fanar is for people over 18 only. Nobody shares their name, number or address here. Abuse, harassment, spam and illegal content are put out immediately.",ageOk:"I'm 18+ and accept the rules",relH:"What goes on your lantern?",relP:'A thought, a question, a confession, or just "hi". Up to 240 characters. No links or contact details.',cancel:"Cancel",send:"Release",report:"Report",letGo:"Let it float",reply:"Reply",sendMsg:"Send",end:"End chat",
+ en:{chats:"My chats",h1html:'Throw it to the sky.',lead:"No names, no profiles, no followers. Write your thought on a lantern and let it go. If someone catches it, a private 24-hour chat opens for the two of you — then everything burns out.",release:"Release a lantern",catch:"Catch a random one",stLan:"lanterns in the sky now",stCity:"cities",stLife:"until everything fades",howH:"Not a social network. A sunset sky.",safeH:"Anonymous, not lawless.",foot:"Fanar · 18+ · Nothing lasts forever",ageH:"Before you go up",ageP:"Fanar is for people over 18 only. Nobody shares their name, number or address here. Abuse, harassment, spam and illegal content are put out immediately.",ageOk:"I'm 18+ and accept the rules",relH:"What goes on your lantern?",relP:'A thought, a question, a confession, or just "hi". Up to 240 characters. No links or contact details.',cancel:"Cancel",send:"Release",report:"Report",letGo:"Let it float",reply:"Reply",sendMsg:"Send",end:"End chat",
   demo:"Demo mode: lanterns in the sky are samples, and what you write stays in this browser only.",someone:"Someone in",at:"at",yours:"This is your lantern",noChats:"No chats yet. Catch a lantern and reply — or release your own and wait.",you:"you",left:"hours until it fades",ended:"This chat has been put out.",reported:"Report received. Thank you.",tooShort:"Write at least 3 characters.",noLinks:"No links, emails or phone numbers — everyone here is anonymous.",rate:"Slow down a little — you're releasing lanterns too often.",demoChat:"Demo mode: once connected to a real server, the other person's replies appear here live.",opened:"Chat opened. Be kind and don't share personal details.",newReply:"Someone replied to your lantern",empty:"The sky is empty right now. Be the first to release a lantern.",mineHint:"Your lantern",fail:"Didn't work, try again.",
   steps:[["Write","One sentence. No name, no photo, no history. Just what's on your mind now."],["Release","Your lantern rises with your city's name and local time."],["Get caught","Anyone, anywhere can open it and reply — one to one, privately."],["Fade","After 24 hours the lantern and the chat disappear. No trace."]],
-  rules:["18+ only. Any content that harms children is removed and reported immediately.","Sharing names, phone numbers, addresses, social handles or links is not allowed — it protects you and the other person.","Every lantern and chat has a Report button. A lantern with 3 reports goes out automatically.","Anti-spam: at most 3 lanterns per 10 minutes and 20 messages per minute.","No sign-up: your browser gets a hidden random identity. Clear it and you're someone new."],
-  qs:["What's something you've never dared tell anyone?","What made you laugh today?","If you could say one sentence to yourself 10 years ago?","What small thing makes you happy?","Why are you awake tonight?","When did a stranger's kindness last surprise you?","Which sound do you never want to forget?"]}
+  rules:["18+ only. Any content that harms children is removed and reported immediately.","Sharing names, phone numbers, addresses, social handles or links is not allowed — it protects you and the other person.","Every lantern and chat has a Report button. A lantern with 3 reports goes out automatically.","Anti-spam: at most 3 lanterns per 10 minutes and 20 messages per minute.","No sign-up: your browser gets a hidden random identity. Clear it and you're someone new."]}
 };
 const L = "en";
 const t = k => T[L][k];
@@ -379,8 +365,6 @@ function applyLang(){
   document.querySelectorAll("[data-t]").forEach(el=>{
     const k=el.dataset.t; if(k==="h1html") el.innerHTML=t(k); else el.textContent=t(k);
   });
-  const day = Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
-  $("#qText").textContent = t("qs")[day % t("qs").length];
   $("#steps").innerHTML = t("steps").map((s,i)=>`<div style="--c:${COLORS[i]}"><i></i><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("");
   $("#rules").innerHTML = t("rules").map(r=>`<li>${esc(r)}</li>`).join("");
   $("#demoNote").textContent = api.demo ? t("demo") : "";
@@ -417,7 +401,6 @@ function compose(q){
   open("#relDlg"); setTimeout(()=>$("#relText").focus(),50);
 }
 $("#releaseBtn").addEventListener("click",()=>compose());
-$("#qBtn").addEventListener("click",()=>compose($("#qText").textContent));
 $("#relGo").addEventListener("click",async()=>{
   const body = $("#relText").value.trim(); const err=$("#relErr");
   if(body.length<3) return err.textContent=t("tooShort");
