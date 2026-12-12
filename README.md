@@ -1,4 +1,4 @@
-# Fanar — a sky of anonymous thoughts
+# Sky of Lanterns — anonymous thoughts
 
 People release anonymous "lanterns" (max. 240 characters) into the night sky. When someone anywhere in the world catches one and replies, a private one-to-one chat opens. After 24 hours, both the lantern and the chat fade away.
 
@@ -26,7 +26,7 @@ People release anonymous "lanterns" (max. 240 characters) into the night sky. Wh
 | Moderation | 3 different reports → lantern hidden automatically; either side can end a chat |
 
 ## Next steps (for growth)
-- **Auto-translation**: read each lantern in your own language — the feature that would set Fanar apart most.
+- **Auto-translation**: read each lantern in your own language — the feature that would set Sky of Lanterns apart most.
 - **AI moderation**: check every lantern with a Supabase Edge Function before it's released (abuse, CSAM, hate).
 - **"Night map"**: light up the cities where it's currently night on a world map.
 - Shareable lantern card (image for TikTok/Instagram stories) — for virality.

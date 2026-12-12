@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fanar — a sky of anonymous thoughts</title>
-<meta name="claude:search" content="Fanar is an anonymous global chat site styled like a sun-soaked open-world game poster: a hot pink and tangerine sunset over the ocean, palm silhouettes and glowing lanterns rising into the sky. People release a short thought as a lantern, strangers anywhere catch it and open a private one-to-one chat shown on a phone-style panel, and everything fades after 24 hours.">
+<title>Sky of Lanterns — anonymous thoughts</title>
+<meta name="claude:search" content="Sky of Lanterns is an anonymous global chat site styled like a sun-soaked open-world game poster: a hot pink and tangerine sunset over the ocean, palm silhouettes and glowing lanterns rising into the sky. People release a short thought as a lantern, strangers anywhere catch it and open a private one-to-one chat shown on a phone-style panel, and everything fades after 24 hours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -31,12 +31,13 @@ button{font:inherit;cursor:pointer}button:focus-visible,textarea:focus-visible,i
 <style>
 header{position:absolute;inset:0 0 auto;z-index:6}
 header .wrap{display:flex;align-items:center;gap:10px;height:76px}
-.logo{margin-right:auto;font-family:Anton,sans-serif;font-size:34px;line-height:1;color:var(--paper);transform:skewX(-8deg);text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--ink)}
+@media(max-width:480px){.logo{font-size:26px!important}}
+.logo{white-space:nowrap;margin-right:auto;font-family:Anton,sans-serif;font-size:34px;line-height:1;color:var(--paper);transform:skewX(-8deg);text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--ink)}
 header .btn{min-height:44px;padding:8px 16px;font-size:15px}
 #chatsBtn b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--pink);color:#fff;font-size:13px;margin-left:8px;border:2px solid var(--ink)}
 </style>
 <header><div class="wrap">
-  <div class="logo">Fanar</div>
+  <div class="logo">Sky of Lanterns</div>
   <button class="btn" id="chatsBtn"><span data-t="chats">My chats</span><b id="chatCount">0</b></button>
 </div></header>
 
@@ -235,7 +236,7 @@ const CONFIG = { url: "https://mwuzrkkqmuiiybwkfvrz.supabase.co", anonKey: "sb_p
 
 const COLORS = ["#ffb48a","#ff6f91","#7fe0c3","#b9a4ff"];
 const T = {
- en:{chats:"My chats",h1html:'Throw it to the sky.',lead:"No names, no profiles, no followers. Write your thought on a lantern and let it go. If someone catches it, a private 24-hour chat opens for the two of you — then everything burns out.",release:"Release a lantern",catch:"Catch a random one",stLan:"lanterns in the sky now",stCity:"cities",stLife:"until everything fades",howH:"Not a social network. A sunset sky.",safeH:"Anonymous, not lawless.",foot:"Fanar · 18+ · Nothing lasts forever",ageH:"Before you go up",ageP:"Fanar is for people over 18 only. Nobody shares their name, number or address here. Abuse, harassment, spam and illegal content are put out immediately.",ageOk:"I'm 18+ and accept the rules",relH:"What goes on your lantern?",relP:'A thought, a question, a confession, or just "hi". Up to 240 characters. No links or contact details.',cancel:"Cancel",send:"Release",report:"Report",letGo:"Let it float",reply:"Reply",sendMsg:"Send",end:"End chat",
+ en:{chats:"My chats",h1html:'Throw it to the sky.',lead:"No names, no profiles, no followers. Write your thought on a lantern and let it go. If someone catches it, a private 24-hour chat opens for the two of you — then everything burns out.",release:"Release a lantern",catch:"Catch a random one",stLan:"lanterns in the sky now",stCity:"cities",stLife:"until everything fades",howH:"Not a social network. A sunset sky.",safeH:"Anonymous, not lawless.",foot:"Sky of Lanterns · 18+ · Nothing lasts forever",ageH:"Before you go up",ageP:"Sky of Lanterns is for people over 18 only. Nobody shares their name, number or address here. Abuse, harassment, spam and illegal content are put out immediately.",ageOk:"I'm 18+ and accept the rules",relH:"What goes on your lantern?",relP:'A thought, a question, a confession, or just "hi". Up to 240 characters. No links or contact details.',cancel:"Cancel",send:"Release",report:"Report",letGo:"Let it float",reply:"Reply",sendMsg:"Send",end:"End chat",
   demo:"Demo mode: lanterns in the sky are samples, and what you write stays in this browser only.",someone:"Someone in",at:"at",yours:"This is your lantern",noChats:"No chats yet. Catch a lantern and reply — or release your own and wait.",you:"you",left:"hours until it fades",ended:"This chat has been put out.",reported:"Report received. Thank you.",tooShort:"Write at least 3 characters.",noLinks:"No links, emails or phone numbers — everyone here is anonymous.",rate:"Slow down a little — you're releasing lanterns too often.",demoChat:"Demo mode: once connected to a real server, the other person's replies appear here live.",opened:"Chat opened. Be kind and don't share personal details.",newReply:"Someone replied to your lantern",empty:"The sky is empty right now. Be the first to release a lantern.",mineHint:"Your lantern",fail:"Didn't work, try again.",
   steps:[["Write","One sentence. No name, no photo, no history. Just what's on your mind now."],["Release","Your lantern rises with your city's name and local time."],["Get caught","Anyone, anywhere can open it and reply — one to one, privately."],["Fade","After 24 hours the lantern and the chat disappear. No trace."]],
   rules:["18+ only. Any content that harms children is removed and reported immediately.","Sharing names, phone numbers, addresses, social handles or links is not allowed — it protects you and the other person.","Every lantern and chat has a Report button. A lantern with 3 reports goes out automatically.","Anti-spam: at most 3 lanterns per 10 minutes and 20 messages per minute.","No sign-up: your browser gets a hidden random identity. Clear it and you're someone new."]}

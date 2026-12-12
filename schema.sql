@@ -1,5 +1,5 @@
 -- =========================================================
--- Fanar — Supabase schema
+-- Sky of Lanterns — Supabase schema
 -- Supabase → SQL Editor → paste this whole file → Run
 -- =========================================================
 
